@@ -9,5 +9,5 @@ authors: '<u><b>Jacob Hobbs</b></u>, Ashray Gupta, Dennis Ulmer, Geetanjali Aich
 arxivurl: 'https://arxiv.org/abs/2611.08854'
 # bibtexurl: 
 # citation: 
-# posterurl: 
+posterurl: '/files/i_had_nobody_poster.pdf'
 --- 
