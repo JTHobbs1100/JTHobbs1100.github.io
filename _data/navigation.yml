@@ -38,3 +38,5 @@ main:
 
   - title: "CV"
     url: /files/JacobHobbsCV.pdf
+    icon: far fa-file-lines
+    persist: true  # always stays in the header instead of collapsing into the hamburger menu

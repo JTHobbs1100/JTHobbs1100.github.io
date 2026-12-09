@@ -202,7 +202,19 @@
     z-index: 100;
   }
 
+  // keep the visible links clear of the hamburger button when it is showing
+  @media (max-width: #{$large - 1px}) {
+    button:not(.hidden) + .visible-links {
+      margin-right: 44px;
+
+      li:last-child a {
+        margin-right: 1rem;
+      }
+    }
+  }
+
   .visible-links {
+    // desktop: original shrink-to-fit table, links sit next to the site name
     display: table;
 
     li {
@@ -256,6 +268,23 @@
         -webkit-transform: scaleX(1);
             -ms-transform: scaleX(1);
                 transform: scaleX(1); /* reveal*/
+      }
+    }
+  }
+
+  // mobile: site name on the left, remaining links right-justified
+  @media (max-width: #{$large - 1px}) {
+    .visible-links {
+      display: flex;
+      align-items: center;
+
+      li {
+        display: block;
+        flex: 0 0 auto;
+
+        &:first-child {
+          margin-right: auto;
+        }
       }
     }
   }

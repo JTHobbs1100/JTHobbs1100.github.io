@@ -13,16 +13,24 @@ var $hlinks = $('#site-nav .hidden-links');
 
 var breaks = [];
 
+// Total width of the visible items (the list itself is full-width so the
+// site name can sit left while the other links are right-justified)
+function vlinksWidth() {
+  var w = 0;
+  $vlinks.children().each(function () { w += $(this).outerWidth(); });
+  return w;
+}
+
 function updateNav() {
 
   var availableSpace = $btn.hasClass('hidden') ? $nav.width() : $nav.width() - $btn.width() - 30;
 
   // The visible list is overflowing the nav
-  if ($vlinks.width() > availableSpace) {
+  if (vlinksWidth() > availableSpace) {
 
-    while ($vlinks.width() > availableSpace && $vlinks.children("*:not(.persist)").length > 0) {
+    while (vlinksWidth() > availableSpace && $vlinks.children("*:not(.persist)").length > 0) {
       // Record the width of the list
-      breaks.push($vlinks.width());
+      breaks.push(vlinksWidth());
 
       // Move item to the hidden list
       $vlinks.children("*:not(.persist)").last().prependTo($hlinks);

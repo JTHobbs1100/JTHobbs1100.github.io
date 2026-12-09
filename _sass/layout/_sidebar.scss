@@ -80,10 +80,22 @@
    Author profile and links
    ========================================================================== */
 
+.author__profile {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  grid-template-rows: auto 1fr;
+  column-gap: 15px;
+  align-items: start;
+
+  @include breakpoint($large) {
+    display: block;
+  }
+}
+
 .author__avatar {
-  display: table-cell;
-  vertical-align: top;
-  width: 36px;
+  grid-column: 1;
+  grid-row: 1;
+  width: 100%;
   // set width only, for non-square avatars
   // height: 36px;
 
@@ -94,6 +106,8 @@
   }
 
   img {
+    display: block;
+    width: 100%;
     max-width: 175px;
     border-radius: 50%;
 
@@ -105,10 +119,9 @@
 }
 
 .author__content {
-  display: table-cell;
-  vertical-align: top;
-  padding-left: 15px;
-  padding-right: 25px;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  padding-right: 10px;
   line-height: 1;
 
   @include breakpoint($large) {
@@ -159,8 +172,9 @@
 
 .author__urls-wrapper {
   position: relative;
-  display: table-cell;
-  vertical-align: middle;
+  grid-column: 1;
+  grid-row: 2;
+  margin-top: 10px;
   font-family: $sans-serif;
   z-index: 10;
   position: relative;
@@ -174,10 +188,28 @@
 
   @include breakpoint($large) {
     display: block;
+    margin-top: 0;
   }
 
   button {
     margin-bottom: 0;
+    width: 100%;
+
+    // Drop-down caret that flips when the menu is open
+    &:after {
+      content: "";
+      display: inline-block;
+      margin-left: 0.5em;
+      vertical-align: middle;
+      border-left: 0.3em solid transparent;
+      border-right: 0.3em solid transparent;
+      border-top: 0.35em solid currentColor;
+      transition: transform 0.2s ease-in-out;
+    }
+
+    &.open:after {
+      transform: rotate(180deg);
+    }
 
     @include breakpoint($large) {
       display: none;
@@ -188,7 +220,7 @@
 .author__urls {
   display: none;
   position: absolute;
-  right: 0;
+  left: 0;
   margin-top: 15px;
   padding: 10px;
   list-style-type: none;
@@ -214,7 +246,7 @@
     content: "";
     position: absolute;
     top: -11px;
-    left: calc(50% - 10px);
+    left: 20px;
     width: 0;
     border-style: solid;
     border-width: 0 10px 10px;
@@ -231,7 +263,7 @@
     content: "";
     position: absolute;
     top: -10px;
-    left: calc(50% - 10px);
+    left: 20px;
     width: 0;
     border-style: solid;
     border-width: 0 10px 10px;
